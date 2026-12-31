@@ -1,0 +1,82 @@
+from DRCF import *
+
+# Defined Global Functions
+# Set_Digital_IO_v2
+class Skill_1s:
+    def __init__(self, DIO_type_18s, wait_Time_19s, Timeout_20s, Single_Action_type_21s, out_Num_24s, out_Val_25s, Double_Action_type_22s, out_Num_1_26s, out_Val_1_28s, out_Num_2_27s, out_Val_2_29s, check_Input_23s, in_Num_30s, target_Val_31s):
+        self.DIO_type_18s = DIO_type_18s
+        self.wait_Time_19s = wait_Time_19s
+        self.Timeout_20s = Timeout_20s
+        self.Single_Action_type_21s = Single_Action_type_21s
+        self.out_Num_24s = out_Num_24s
+        self.out_Val_25s = out_Val_25s
+        self.Double_Action_type_22s = Double_Action_type_22s
+        self.out_Num_1_26s = out_Num_1_26s
+        self.out_Val_1_28s = out_Val_1_28s
+        self.out_Num_2_27s = out_Num_2_27s
+        self.out_Val_2_29s = out_Val_2_29s
+        self.check_Input_23s = check_Input_23s
+        self.in_Num_30s = in_Num_30s
+        self.target_Val_31s = target_Val_31s
+
+
+    # Set_Digital_IO Skill Start
+    def Set_Digital_IO_32s(self, DIO_type="18s", wait_Time="19s", Timeout="20s", Single_Action_type="21s", out_Num="24s", out_Val="25s", Double_Action_type="22s", out_Num_1="26s", out_Val_1="28s", out_Num_2="27s", out_Val_2="29s", check_Input="23s", in_Num="30s", target_Val="31s"):
+        # Variable initialization Start
+        if DIO_type == "18s": DIO_type = self.DIO_type_18s
+        if wait_Time == "19s": wait_Time = self.wait_Time_19s
+        if Timeout == "20s": Timeout = self.Timeout_20s
+        if Single_Action_type == "21s": Single_Action_type = self.Single_Action_type_21s
+        if out_Num == "24s": out_Num = self.out_Num_24s
+        if out_Val == "25s": out_Val = self.out_Val_25s
+        if Double_Action_type == "22s": Double_Action_type = self.Double_Action_type_22s
+        if out_Num_1 == "26s": out_Num_1 = self.out_Num_1_26s
+        if out_Val_1 == "28s": out_Val_1 = self.out_Val_1_28s
+        if out_Num_2 == "27s": out_Num_2 = self.out_Num_2_27s
+        if out_Val_2 == "29s": out_Val_2 = self.out_Val_2_29s
+        if check_Input == "23s": check_Input = self.check_Input_23s
+        if in_Num == "30s": in_Num = self.in_Num_30s
+        if target_Val == "31s": target_Val = self.target_Val_31s
+        # Variable initialization End
+
+        # Output
+        if Single_Action_type == True and Double_Action_type == False:
+            if DIO_type == "Flange":
+                if out_Num <= 6: 
+                    set_tool_digital_output(out_Num, out_Val)
+                else:
+                    tp_popup("The number of Flange Output Ports is 6!", DR_PM_ALARM)
+            elif DIO_type == "Controller":
+                set_digital_output(out_Num, out_Val)
+        if Double_Action_type == True and Single_Action_type == False:
+            if DIO_type == "Flange":
+                if out_Num_1 <= 6 or out_Num_2 <= 6: 
+                    set_tool_digital_output(out_Num_1, out_Val_1)
+                    set_tool_digital_output(out_Num_2, out_Val_2)
+                else:
+                    tp_popup("The number of Flange Output Ports is 6!", DR_PM_ALARM)
+            elif DIO_type == "Controller":
+                set_digital_output(out_Num_1, out_Val_1)
+                set_digital_output(out_Num_2, out_Val_2)
+        if Single_Action_type == True and Double_Action_type == True:
+            tp_popup("Select One Output Action Type!", DR_PM_ALARM)
+        # Check Input
+        if check_Input == True:
+            if DIO_type == "Flange":
+                if in_Num <= 6: 
+                    res = wait_tool_digital_input(in_Num, target_Val, Timeout)
+                else:
+                    res = None
+                    tp_popup("The number of Flange Input Ports is 6!", DR_PM_ALARM)
+            elif DIO_type == "Controller":
+                res = wait_digital_input(in_Num, target_Val, Timeout)
+            if res == -1:
+                tp_popup("Fail(Timeout)!",DR_PM_MESSAGE)
+            elif res == 0:
+                pass 
+                #tp_log("Success!")
+            else: 
+                pass
+        # Wait Time
+        wait(wait_Time)    
+
