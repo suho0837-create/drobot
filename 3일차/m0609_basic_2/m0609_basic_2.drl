@@ -1,0 +1,27 @@
+## Title : m0609_basic_2
+## Time : 2026-12-31 14:03:06
+
+set_singular_handling(DR_AVOID)
+set_velj(60.0)
+set_accj(100.0)
+set_velx(250.0, 80.625, DR_OFF)
+set_accx(1000.0, 322.5)
+gLoop140306684 = 0
+while gLoop140306684 < 1:
+    # MoveJNode
+    movej(System_home01, radius=0.00, ra=DR_MV_RA_DUPLICATE)
+    # MoveLNode
+    movel(posx(580.00, -220.00, 100.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(580.00, -220.00, 50.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(580.00, -220.00, 100.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(580.00, 220.00, 100.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(580.00, 220.00, 50.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(580.00, 220.00, 100.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveJNode
+    movej(System_home01, radius=0.00, ra=DR_MV_RA_DUPLICATE)
+    gLoop140306684 = gLoop140306684 + 1
