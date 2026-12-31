@@ -1,0 +1,340 @@
+from DRCF import *
+
+
+# Mandatory Workcell Item Action Names
+Grasp = None
+Release = None
+
+# Mandatory Workcell Item Action Functions
+# [Workcell Item Function] DIO_Gripper_CUP
+def Grasp_7s(Out1={"portNo":1}, Out2={"portNo":2}):
+    set_digital_output(Out1["portNo"],0)
+    set_digital_output(Out2["portNo"],0)
+    set_digital_output(Out1["portNo"],1)
+
+def Release_7s(Out1={"portNo":1}, Out2={"portNo":2}):
+    set_digital_output(Out1["portNo"],0)
+    set_digital_output(Out2["portNo"],0)
+    set_digital_output(Out2["portNo"],1)
+
+
+# Defined Global Functions
+# Calulate Offset
+def CaloffsetPos_v2_0s(ref_Pos,offset_Dist,offset_Frame,ref_Frame):
+    # Input data (Example): 
+    # ref_Pos = posx(X, Y, Z, A, B, C)
+    # offset_Dist = [X, Y, Z]
+    # offset_Frame = DR_TOOL
+    # ref_Frame = DR_BASE 
+    pos_Trans = posx(0,0,0,0,0,0)
+    if ref_Frame == DR_BASE or ref_Frame == DR_TOOL:
+        pos_Trans = trans(ref_Pos, [offset_Dist[0], offset_Dist[1], offset_Dist[2], 0, 0, 0], offset_Frame, DR_BASE)
+    else:
+        pos_Trans = trans(ref_Pos, [offset_Dist[0], offset_Dist[1], offset_Dist[2], 0, 0, 0], offset_Frame, ref_Frame)
+    return pos_Trans
+
+
+# Select Motion
+def MoveFn_v2_1s(mType,ref_Pos,ref_Vel,ref_Acc,ref_Time,ref_Radius,ref_Frame,ref_Mod,ref_Ractive,ref_Apptype,ref_Sol,sync_Mode):
+    # Input data (Example): 
+    # mType = "movel"
+    # ref_Pos = posx(X, Y, Z, A, B, C) (if mType == "movej": posj(j1, j2, j3, j4, j5, j6))
+    # ref_Vel = 100 mm/s (if mType == "movej" or mType == "movejx" : 30 deg/s)
+    # ref_Acc = 100 mm/s^2 (if mType == "movej" or mType == "movejx" : 30 deg/s^2)
+    # ref_Time = 0 sec
+    # ref_Radius = 0 mm
+    # ref_Frame = DR_BASE 
+    # ref_Mod = DR_MV_MOD_ABS
+    # ref_Ractive = DR_MV_RA_DUPLICATE
+    # sync_Mode = "sync"
+    # ref_Apptype = None
+    # ref_Sol = None
+    # Predefined Value
+    if ref_Apptype == None:
+        ref_Apptype = DR_MV_APP_NONE 
+    if ref_Sol == None:
+        ref_Sol = get_current_solution_space() # Current Solution Space
+    if sync_Mode == "sync":
+        if mType == "movel":
+            movel(ref_Pos,vel=ref_Vel,acc=ref_Acc,time=ref_Time,radius=ref_Radius,ref=ref_Frame,mod=ref_Mod,ra=ref_Ractive, app_type=ref_Apptype)
+        elif mType == "movej":
+            movej(ref_Pos,vel=ref_Vel,acc=ref_Acc,time=ref_Time,radius=ref_Radius,mod=ref_Mod,ra=ref_Ractive)
+        elif mType == "movejx":
+            movejx(ref_Pos,vel=ref_Vel,acc=ref_Acc,time=ref_Time,radius=ref_Radius,ref=ref_Frame,mod=ref_Mod,ra=ref_Ractive,sol=ref_Sol)
+    elif sync_Mode == "async":
+        if mType == "movel":
+            amovel(ref_Pos,vel=ref_Vel,acc=ref_Acc,time=ref_Time,ref=ref_Frame,mod=ref_Mod,ra=ref_Ractive, app_type=ref_Apptype)
+        elif mType == "movej":
+            amovej(ref_Pos,vel=ref_Vel,acc=ref_Acc,time=ref_Time,mod=ref_Mod,ra=ref_Ractive)
+        elif mType == "movejx":
+            amovejx(ref_Pos,vel=ref_Vel,acc=ref_Acc,time=ref_Time,ref=ref_Frame,mod=ref_Mod,ra=ref_Ractive,sol=ref_Sol)
+    return True
+
+
+# Approach/Retract Motion
+def AppRet_Motion_v2_2s(app_ret_Dist,ref_Pos,AppRet_Vel,AppRet_Acc,AppRet_Time,AppRet_Radius,ref_Frame,ref_Mod,ref_Ractive,CaloffsetPos_v2,MoveFn_v2):
+    # Input data (Example): 
+    # app_ret_Dist = [X, Y, Z]
+    # ref_Pos = posx(X, Y, Z, A, B, C)
+    # AppRet_Vel = 100
+    # AppRet_Acc = 100
+    # AppRet_Time = 0
+    # AppRet_Radius = 0
+    # ref_Frame = DR_BASE 
+    # ref_Mod = DR_MV_MOD_ABS
+    # ref_Ractive = DR_MV_RA_DUPLICATE
+    # sync_Mode = "sync"
+    # AppRet_Offset = [X, Y, Z]
+    # Predefined Value
+    app_ret_Frame = DR_TOOL
+    mType = "movel"
+    ref_Apptype = None
+    ref_Sol = None
+    sync_Mode = "sync"
+    AppRet_Offset = [0, 0, 0]
+    pos_temp = CaloffsetPos_v2(ref_Pos, app_ret_Dist, app_ret_Frame, ref_Frame) 
+    #tp_log("pos_temp = {0}".format(pos_temp))
+    posAppRet = posx(pos_temp[0]+AppRet_Offset[0], pos_temp[1]+AppRet_Offset[1], pos_temp[2]+AppRet_Offset[2], pos_temp[3], pos_temp[4], pos_temp[5])
+    #tp_log("posAppRet = {0}".format(posAppRet))
+    MoveFn_v2(mType, posAppRet, AppRet_Vel, AppRet_Acc, AppRet_Time, AppRet_Radius, ref_Frame, ref_Mod, ref_Ractive, ref_Apptype, ref_Sol, sync_Mode)
+    return True
+
+
+# CN_Place_v2
+class Skill_5s:
+    def __init__(self, ref_Pos_20s, ref_Vel_20s, ref_Acc_20s, ref_Time_20s, ref_Radius_20s, ref_Mod_20s, ref_Ractive_20s, ref_Frame_20s, gripper_wait_Time_21s, App_Ret_Setting_Flag_19s, app_ret_Dist_23s, app_ret_Vel_24s, app_ret_Acc_25s, TCP_Setting_Flag_22s, wciname_18s):
+        self.ref_Pos_20s = ref_Pos_20s
+        self.ref_Vel_20s = ref_Vel_20s
+        self.ref_Acc_20s = ref_Acc_20s
+        self.ref_Time_20s = ref_Time_20s
+        self.ref_Radius_20s = ref_Radius_20s
+        self.ref_Mod_20s = ref_Mod_20s
+        self.ref_Ractive_20s = ref_Ractive_20s
+        self.ref_Frame_20s = ref_Frame_20s
+        self.gripper_wait_Time_21s = gripper_wait_Time_21s
+        self.App_Ret_Setting_Flag_19s = App_Ret_Setting_Flag_19s
+        self.app_ret_Dist_23s = app_ret_Dist_23s
+        self.app_ret_Vel_24s = app_ret_Vel_24s
+        self.app_ret_Acc_25s = app_ret_Acc_25s
+        self.TCP_Setting_Flag_22s = TCP_Setting_Flag_22s
+        self.wciname_18s = wciname_18s
+
+
+    def CaloffsetPos_v2_105s(self, ref_Pos=None, offset_Dist=None, offset_Frame=None, ref_Frame=None):
+        # Variable initialization Start
+        if ref_Pos != None: ref_Pos = ref_Pos
+        if offset_Dist != None: offset_Dist = offset_Dist
+        if offset_Frame != None: offset_Frame = offset_Frame
+        if ref_Frame != None: ref_Frame = ref_Frame
+        # Variable initialization End
+
+        return CaloffsetPos_v2_0s(ref_Pos, offset_Dist, offset_Frame, ref_Frame)
+
+
+    def MoveFn_v2_106s(self, mType=None, ref_Pos=None, ref_Vel=None, ref_Acc=None, ref_Time=None, ref_Radius=None, ref_Frame=None, ref_Mod=None, ref_Ractive=None, ref_Apptype=None, ref_Sol=None, sync_Mode=None):
+        # Variable initialization Start
+        if mType != None: mType = mType
+        if ref_Pos != None: ref_Pos = ref_Pos
+        if ref_Vel != None: ref_Vel = ref_Vel
+        if ref_Acc != None: ref_Acc = ref_Acc
+        if ref_Time != None: ref_Time = ref_Time
+        if ref_Radius != None: ref_Radius = ref_Radius
+        if ref_Frame != None: ref_Frame = ref_Frame
+        if ref_Mod != None: ref_Mod = ref_Mod
+        if ref_Ractive != None: ref_Ractive = ref_Ractive
+        if ref_Apptype != None: ref_Apptype = ref_Apptype
+        if ref_Sol != None: ref_Sol = ref_Sol
+        if sync_Mode != None: sync_Mode = sync_Mode
+        # Variable initialization End
+
+        return MoveFn_v2_1s(mType, ref_Pos, ref_Vel, ref_Acc, ref_Time, ref_Radius, ref_Frame, ref_Mod, ref_Ractive, ref_Apptype, ref_Sol, sync_Mode)
+
+
+    def AppRet_Motion_v2_107s(self, app_ret_Dist=None, ref_Pos=None, AppRet_Vel=None, AppRet_Acc=None, AppRet_Time=None, AppRet_Radius=None, ref_Frame=None, ref_Mod=None, ref_Ractive=None, CaloffsetPos_v2=None, MoveFn_v2=None):
+        # Variable initialization Start
+        if app_ret_Dist != None: app_ret_Dist = app_ret_Dist
+        if ref_Pos != None: ref_Pos = ref_Pos
+        if AppRet_Vel != None: AppRet_Vel = AppRet_Vel
+        if AppRet_Acc != None: AppRet_Acc = AppRet_Acc
+        if AppRet_Time != None: AppRet_Time = AppRet_Time
+        if AppRet_Radius != None: AppRet_Radius = AppRet_Radius
+        if ref_Frame != None: ref_Frame = ref_Frame
+        if ref_Mod != None: ref_Mod = ref_Mod
+        if ref_Ractive != None: ref_Ractive = ref_Ractive
+        if CaloffsetPos_v2 != None: CaloffsetPos_v2 = CaloffsetPos_v2
+        if MoveFn_v2 != None: MoveFn_v2 = MoveFn_v2
+        # Variable initialization End
+
+        return AppRet_Motion_v2_2s(app_ret_Dist, ref_Pos, AppRet_Vel, AppRet_Acc, AppRet_Time, AppRet_Radius, ref_Frame, ref_Mod, ref_Ractive, CaloffsetPos_v2, MoveFn_v2)
+
+
+    # Sample Place Skill 
+    def Sample_Place_26s(self, ref_Pos="20s", ref_Vel="20s", ref_Acc="20s", ref_Time="20s", ref_Radius="20s", ref_Mod="20s", ref_Ractive="20s", ref_Frame="20s", gripper_wait_Time="21s", App_Ret_Setting_Flag="19s", app_ret_Dist="23s", app_ret_Vel="24s", app_ret_Acc="25s", AppRet_Motion_v2="107s", MoveFn_v2="106s", TCP_Setting_Flag="22s", TCP_Name="18s", CaloffsetPos_v2="105s"):
+        # Variable initialization Start
+        if ref_Pos == "20s": ref_Pos = self.ref_Pos_20s
+        if ref_Vel == "20s": ref_Vel = self.ref_Vel_20s
+        if ref_Acc == "20s": ref_Acc = self.ref_Acc_20s
+        if ref_Time == "20s": ref_Time = self.ref_Time_20s
+        if ref_Radius == "20s": ref_Radius = self.ref_Radius_20s
+        if ref_Mod == "20s": ref_Mod = self.ref_Mod_20s
+        if ref_Ractive == "20s": ref_Ractive = self.ref_Ractive_20s
+        if ref_Frame == "20s": ref_Frame = self.ref_Frame_20s
+        if gripper_wait_Time == "21s": gripper_wait_Time = self.gripper_wait_Time_21s
+        if App_Ret_Setting_Flag == "19s": App_Ret_Setting_Flag = self.App_Ret_Setting_Flag_19s
+        if app_ret_Dist == "23s": app_ret_Dist = self.app_ret_Dist_23s
+        if app_ret_Vel == "24s": app_ret_Vel = self.app_ret_Vel_24s
+        if app_ret_Acc == "25s": app_ret_Acc = self.app_ret_Acc_25s
+        if AppRet_Motion_v2 == "107s": AppRet_Motion_v2 = self.AppRet_Motion_v2_107s
+        if MoveFn_v2 == "106s": MoveFn_v2 = self.MoveFn_v2_106s
+        if TCP_Setting_Flag == "22s": TCP_Setting_Flag = self.TCP_Setting_Flag_22s
+        if TCP_Name == "18s": TCP_Name = self.wciname_18s
+        if CaloffsetPos_v2 == "105s": CaloffsetPos_v2 = self.CaloffsetPos_v2_105s
+        # Variable initialization End
+
+        # Initial setting
+        if TCP_Setting_Flag == True:
+            set_tcp(TCP_Name)
+        app_ret_Time = ref_Time
+        app_ret_Radius = ref_Radius
+        sync_Mode = "sync"
+        mType = "movel"
+        ref_Apptype = None
+        ref_Sol = None
+        app_ret_Acc = app_ret_Acc*1000
+        if App_Ret_Setting_Flag == False:
+            app_ret_Dist = [0, 0, 0] 
+            app_ret_Vel = ref_Vel
+            app_ret_Acc = ref_Acc
+        # Approach/Retract Motion Setting
+        if App_Ret_Setting_Flag == True: 
+            AppRet_Motion_v2(app_ret_Dist, ref_Pos, ref_Vel, ref_Acc, app_ret_Time, app_ret_Radius, ref_Frame, ref_Mod, ref_Ractive, CaloffsetPos_v2, MoveFn_v2)
+        # Place Motion
+        MoveFn_v2(mType, ref_Pos, app_ret_Vel, app_ret_Acc, ref_Time, ref_Radius, ref_Frame, ref_Mod, ref_Ractive, ref_Apptype, ref_Sol, sync_Mode)
+        Release() 
+        wait(gripper_wait_Time)
+        # Retract/Retract Motion Setting
+        if App_Ret_Setting_Flag == True:
+            AppRet_Motion_v2(app_ret_Dist, ref_Pos, app_ret_Vel, app_ret_Acc, app_ret_Time, app_ret_Radius, ref_Frame, ref_Mod, ref_Ractive, CaloffsetPos_v2, MoveFn_v2)
+
+# CN_Pick_v2
+class Skill_6s:
+    def __init__(self, ref_Pos_40s, ref_Vel_40s, ref_Acc_40s, ref_Time_40s, ref_Radius_40s, ref_Mod_40s, ref_Ractive_40s, ref_Frame_40s, ReleaseBefore_Pick_41s, gripper_wait_Time_42s, App_Ret_Setting_Flag_39s, app_ret_Dist_44s, app_ret_Vel_45s, app_ret_Acc_46s, TCP_Setting_Flag_43s, wci_name_38s):
+        self.ref_Pos_40s = ref_Pos_40s
+        self.ref_Vel_40s = ref_Vel_40s
+        self.ref_Acc_40s = ref_Acc_40s
+        self.ref_Time_40s = ref_Time_40s
+        self.ref_Radius_40s = ref_Radius_40s
+        self.ref_Mod_40s = ref_Mod_40s
+        self.ref_Ractive_40s = ref_Ractive_40s
+        self.ref_Frame_40s = ref_Frame_40s
+        self.ReleaseBefore_Pick_41s = ReleaseBefore_Pick_41s
+        self.gripper_wait_Time_42s = gripper_wait_Time_42s
+        self.App_Ret_Setting_Flag_39s = App_Ret_Setting_Flag_39s
+        self.app_ret_Dist_44s = app_ret_Dist_44s
+        self.app_ret_Vel_45s = app_ret_Vel_45s
+        self.app_ret_Acc_46s = app_ret_Acc_46s
+        self.TCP_Setting_Flag_43s = TCP_Setting_Flag_43s
+        self.wci_name_38s = wci_name_38s
+
+
+    def CaloffsetPos_v2_108s(self, ref_Pos=None, offset_Dist=None, offset_Frame=None, ref_Frame=None):
+        # Variable initialization Start
+        if ref_Pos != None: ref_Pos = ref_Pos
+        if offset_Dist != None: offset_Dist = offset_Dist
+        if offset_Frame != None: offset_Frame = offset_Frame
+        if ref_Frame != None: ref_Frame = ref_Frame
+        # Variable initialization End
+
+        return CaloffsetPos_v2_0s(ref_Pos, offset_Dist, offset_Frame, ref_Frame)
+
+
+    def MoveFn_v2_109s(self, mType=None, ref_Pos=None, ref_Vel=None, ref_Acc=None, ref_Time=None, ref_Radius=None, ref_Frame=None, ref_Mod=None, ref_Ractive=None, ref_Apptype=None, ref_Sol=None, sync_Mode=None):
+        # Variable initialization Start
+        if mType != None: mType = mType
+        if ref_Pos != None: ref_Pos = ref_Pos
+        if ref_Vel != None: ref_Vel = ref_Vel
+        if ref_Acc != None: ref_Acc = ref_Acc
+        if ref_Time != None: ref_Time = ref_Time
+        if ref_Radius != None: ref_Radius = ref_Radius
+        if ref_Frame != None: ref_Frame = ref_Frame
+        if ref_Mod != None: ref_Mod = ref_Mod
+        if ref_Ractive != None: ref_Ractive = ref_Ractive
+        if ref_Apptype != None: ref_Apptype = ref_Apptype
+        if ref_Sol != None: ref_Sol = ref_Sol
+        if sync_Mode != None: sync_Mode = sync_Mode
+        # Variable initialization End
+
+        return MoveFn_v2_1s(mType, ref_Pos, ref_Vel, ref_Acc, ref_Time, ref_Radius, ref_Frame, ref_Mod, ref_Ractive, ref_Apptype, ref_Sol, sync_Mode)
+
+
+    def AppRet_Motion_v2_110s(self, app_ret_Dist=None, ref_Pos=None, AppRet_Vel=None, AppRet_Acc=None, AppRet_Time=None, AppRet_Radius=None, ref_Frame=None, ref_Mod=None, ref_Ractive=None, CaloffsetPos_v2=None, MoveFn_v2=None):
+        # Variable initialization Start
+        if app_ret_Dist != None: app_ret_Dist = app_ret_Dist
+        if ref_Pos != None: ref_Pos = ref_Pos
+        if AppRet_Vel != None: AppRet_Vel = AppRet_Vel
+        if AppRet_Acc != None: AppRet_Acc = AppRet_Acc
+        if AppRet_Time != None: AppRet_Time = AppRet_Time
+        if AppRet_Radius != None: AppRet_Radius = AppRet_Radius
+        if ref_Frame != None: ref_Frame = ref_Frame
+        if ref_Mod != None: ref_Mod = ref_Mod
+        if ref_Ractive != None: ref_Ractive = ref_Ractive
+        if CaloffsetPos_v2 != None: CaloffsetPos_v2 = CaloffsetPos_v2
+        if MoveFn_v2 != None: MoveFn_v2 = MoveFn_v2
+        # Variable initialization End
+
+        return AppRet_Motion_v2_2s(app_ret_Dist, ref_Pos, AppRet_Vel, AppRet_Acc, AppRet_Time, AppRet_Radius, ref_Frame, ref_Mod, ref_Ractive, CaloffsetPos_v2, MoveFn_v2)
+
+
+    # Sample Pick Skill 
+    def Sample_Pick_47s(self, ref_Pos="40s", ref_Vel="40s", ref_Acc="40s", ref_Time="40s", ref_Radius="40s", ref_Mod="40s", ref_Ractive="40s", ref_Frame="40s", ReleaseBefore_Pick="41s", gripper_wait_Time="42s", App_Ret_Setting_Flag="39s", app_ret_Dist="44s", app_ret_Vel="45s", app_ret_Acc="46s", AppRet_Motion_v2="110s", MoveFn_v2="109s", TCP_Setting_Flag="43s", TCP_Name="38s", CaloffsetPos_v2="108s"):
+        # Variable initialization Start
+        if ref_Pos == "40s": ref_Pos = self.ref_Pos_40s
+        if ref_Vel == "40s": ref_Vel = self.ref_Vel_40s
+        if ref_Acc == "40s": ref_Acc = self.ref_Acc_40s
+        if ref_Time == "40s": ref_Time = self.ref_Time_40s
+        if ref_Radius == "40s": ref_Radius = self.ref_Radius_40s
+        if ref_Mod == "40s": ref_Mod = self.ref_Mod_40s
+        if ref_Ractive == "40s": ref_Ractive = self.ref_Ractive_40s
+        if ref_Frame == "40s": ref_Frame = self.ref_Frame_40s
+        if ReleaseBefore_Pick == "41s": ReleaseBefore_Pick = self.ReleaseBefore_Pick_41s
+        if gripper_wait_Time == "42s": gripper_wait_Time = self.gripper_wait_Time_42s
+        if App_Ret_Setting_Flag == "39s": App_Ret_Setting_Flag = self.App_Ret_Setting_Flag_39s
+        if app_ret_Dist == "44s": app_ret_Dist = self.app_ret_Dist_44s
+        if app_ret_Vel == "45s": app_ret_Vel = self.app_ret_Vel_45s
+        if app_ret_Acc == "46s": app_ret_Acc = self.app_ret_Acc_46s
+        if AppRet_Motion_v2 == "110s": AppRet_Motion_v2 = self.AppRet_Motion_v2_110s
+        if MoveFn_v2 == "109s": MoveFn_v2 = self.MoveFn_v2_109s
+        if TCP_Setting_Flag == "43s": TCP_Setting_Flag = self.TCP_Setting_Flag_43s
+        if TCP_Name == "38s": TCP_Name = self.wci_name_38s
+        if CaloffsetPos_v2 == "108s": CaloffsetPos_v2 = self.CaloffsetPos_v2_108s
+        # Variable initialization End
+
+        # Initial setting
+        if TCP_Setting_Flag == True:
+            set_tcp(TCP_Name)
+        app_ret_Time = ref_Time
+        app_ret_Radius = ref_Radius
+        sync_Mode = "sync"
+        mType = "movel"
+        ref_Apptype = None 
+        ref_Sol = None
+        app_ret_Acc = app_ret_Acc*1000
+        if App_Ret_Setting_Flag == False:
+            app_ret_Dist = [0, 0, 0] 
+            app_ret_Vel = ref_Vel
+            app_ret_Acc = ref_Acc
+        # Approach/Retract Motion Setting
+        if App_Ret_Setting_Flag == True:
+            AppRet_Motion_v2(app_ret_Dist, ref_Pos, ref_Vel, ref_Acc, app_ret_Time, app_ret_Radius, ref_Frame, ref_Mod, ref_Ractive, CaloffsetPos_v2, MoveFn_v2)
+        # ReleaseBefore_Pick Setting
+        if ReleaseBefore_Pick == True:
+            Release()
+            wait(gripper_wait_Time)
+        # Pick Motion
+        MoveFn_v2(mType, ref_Pos, app_ret_Vel, app_ret_Acc, ref_Time, ref_Radius, ref_Frame, ref_Mod, ref_Ractive, ref_Apptype, ref_Sol, sync_Mode)
+        Grasp() 
+        wait(gripper_wait_Time)
+        # Retract/Retract Motion Setting
+        if App_Ret_Setting_Flag == True:
+            AppRet_Motion_v2(app_ret_Dist, ref_Pos, app_ret_Vel, app_ret_Acc, app_ret_Time, app_ret_Radius, ref_Frame, ref_Mod, ref_Ractive, CaloffsetPos_v2, MoveFn_v2)
+

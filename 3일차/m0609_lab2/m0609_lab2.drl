@@ -1,0 +1,244 @@
+## Title : m0609_lab2
+## Time : 2026-12-31 17:01:57
+
+_skill = sub_program_run("_skill")
+set_singular_handling(DR_AVOID)
+set_velj(60.0)
+set_accj(100.0)
+set_velx(250.0, 80.625, DR_OFF)
+set_accx(1000.0, 322.5)
+gLoop170157249 = 0
+while gLoop170157249 < 20:
+    # MoveJNode
+    movej(System_home01, radius=0.00, ra=DR_MV_RA_DUPLICATE)
+    # MoveLNode
+    movel(posx(580.00, -220.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(580.00, -220.00, 17.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # Place
+    # [Selected Workcell Item] DIO_Gripper_CUP
+    Grasp, _skill.Grasp = _skill.Grasp_7s, _skill.Grasp_7s
+    Release, _skill.Release = _skill.Release_7s, _skill.Release_7s
+    wciname_8s = "DIO_Gripper_CUP"
+    ref_Pos_9s = posx(580.00, -220.00, 17.00, 140.72, 179.79, 140.50)
+    ref_Vel_9s = None
+    ref_Acc_9s = None
+    ref_Time_9s = None
+    ref_Radius_9s = 0.00
+    ref_Frame_9s = 0
+    ref_Mod_9s = DR_MV_MOD_ABS
+    ref_Ractive_9s = DR_MV_RA_DUPLICATE
+    null = DR_MV_APP_NONE
+    gripper_wait_Time_10s = 0.50
+    TCP_Setting_Flag_11s = True
+    App_Ret_Setting_Flag_12s = False
+    app_ret_Dist_13s = [0, 0, -100]
+    app_ret_Vel_14s = 100.00
+    app_ret_Acc_15s = 0.10
+    skill_5s = _skill.Skill_5s(wciname_18s=wciname_8s, App_Ret_Setting_Flag_19s=App_Ret_Setting_Flag_12s, ref_Pos_20s=ref_Pos_9s, ref_Vel_20s=ref_Vel_9s, ref_Acc_20s=ref_Acc_9s, ref_Time_20s=ref_Time_9s, ref_Radius_20s=ref_Radius_9s, ref_Mod_20s=ref_Mod_9s, ref_Ractive_20s=ref_Ractive_9s, ref_Frame_20s=ref_Frame_9s, gripper_wait_Time_21s=gripper_wait_Time_10s, TCP_Setting_Flag_22s=TCP_Setting_Flag_11s, app_ret_Dist_23s=app_ret_Dist_13s, app_ret_Vel_24s=app_ret_Vel_14s, app_ret_Acc_25s=app_ret_Acc_15s)
+    skill_5s.Sample_Place_26s()
+    
+    # WaitNode
+    wait(0.50)
+    # Pick
+    # [Selected Workcell Item] DIO_Gripper_CUP
+    Grasp, _skill.Grasp = _skill.Grasp_7s, _skill.Grasp_7s
+    Release, _skill.Release = _skill.Release_7s, _skill.Release_7s
+    wci_name_27s = "DIO_Gripper_CUP"
+    ref_Pos_28s = posx(580.01, -220.00, 17.01, 140.66, 179.79, 140.44)
+    ref_Vel_28s = None
+    ref_Acc_28s = None
+    ref_Time_28s = None
+    ref_Radius_28s = 0.00
+    ref_Frame_28s = 0
+    ref_Mod_28s = DR_MV_MOD_ABS
+    ref_Ractive_28s = DR_MV_RA_DUPLICATE
+    null = DR_MV_APP_NONE
+    ReleaseBefore_Pick_29s = True
+    gripper_wait_Time_30s = 0.50
+    TCP_Setting_Flag_31s = True
+    App_Ret_Setting_Flag_32s = False
+    app_ret_Dist_33s = [0, 0, -100]
+    app_ret_Vel_34s = 100.00
+    app_ret_Acc_35s = 0.10
+    skill_6s = _skill.Skill_6s(wci_name_38s=wci_name_27s, App_Ret_Setting_Flag_39s=App_Ret_Setting_Flag_32s, ref_Pos_40s=ref_Pos_28s, ref_Vel_40s=ref_Vel_28s, ref_Acc_40s=ref_Acc_28s, ref_Time_40s=ref_Time_28s, ref_Radius_40s=ref_Radius_28s, ref_Mod_40s=ref_Mod_28s, ref_Ractive_40s=ref_Ractive_28s, ref_Frame_40s=ref_Frame_28s, ReleaseBefore_Pick_41s=ReleaseBefore_Pick_29s, gripper_wait_Time_42s=gripper_wait_Time_30s, TCP_Setting_Flag_43s=TCP_Setting_Flag_31s, app_ret_Dist_44s=app_ret_Dist_33s, app_ret_Vel_45s=app_ret_Vel_34s, app_ret_Acc_46s=app_ret_Acc_35s)
+    skill_6s.Sample_Pick_47s()
+    
+    # WaitNode
+    wait(1.00)
+    # MoveLNode
+    movel(posx(580.00, -220.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(580.00, 220.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(580.00, 220.00, 17.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # Place
+    # [Selected Workcell Item] DIO_Gripper_CUP
+    Grasp, _skill.Grasp = _skill.Grasp_7s, _skill.Grasp_7s
+    Release, _skill.Release = _skill.Release_7s, _skill.Release_7s
+    wciname_48s = "DIO_Gripper_CUP"
+    ref_Pos_49s = posx(580.04, 220.00, 17.05, 139.12, 179.79, 138.90)
+    ref_Vel_49s = None
+    ref_Acc_49s = None
+    ref_Time_49s = None
+    ref_Radius_49s = 0.00
+    ref_Frame_49s = 0
+    ref_Mod_49s = DR_MV_MOD_ABS
+    ref_Ractive_49s = DR_MV_RA_DUPLICATE
+    null = DR_MV_APP_NONE
+    gripper_wait_Time_50s = 0.50
+    TCP_Setting_Flag_51s = True
+    App_Ret_Setting_Flag_52s = False
+    app_ret_Dist_53s = [0, 0, -100]
+    app_ret_Vel_54s = 100.00
+    app_ret_Acc_55s = 0.10
+    skill_5s = _skill.Skill_5s(wciname_18s=wciname_48s, App_Ret_Setting_Flag_19s=App_Ret_Setting_Flag_52s, ref_Pos_20s=ref_Pos_49s, ref_Vel_20s=ref_Vel_49s, ref_Acc_20s=ref_Acc_49s, ref_Time_20s=ref_Time_49s, ref_Radius_20s=ref_Radius_49s, ref_Mod_20s=ref_Mod_49s, ref_Ractive_20s=ref_Ractive_49s, ref_Frame_20s=ref_Frame_49s, gripper_wait_Time_21s=gripper_wait_Time_50s, TCP_Setting_Flag_22s=TCP_Setting_Flag_51s, app_ret_Dist_23s=app_ret_Dist_53s, app_ret_Vel_24s=app_ret_Vel_54s, app_ret_Acc_25s=app_ret_Acc_55s)
+    skill_5s.Sample_Place_26s()
+    
+    # WaitNode
+    wait(0.50)
+    # Pick
+    # [Selected Workcell Item] DIO_Gripper_CUP
+    Grasp, _skill.Grasp = _skill.Grasp_7s, _skill.Grasp_7s
+    Release, _skill.Release = _skill.Release_7s, _skill.Release_7s
+    wci_name_56s = "DIO_Gripper_CUP"
+    ref_Pos_57s = posx(580.01, 220.01, 17.03, 140.01, 179.79, 139.79)
+    ref_Vel_57s = None
+    ref_Acc_57s = None
+    ref_Time_57s = None
+    ref_Radius_57s = 0.00
+    ref_Frame_57s = 0
+    ref_Mod_57s = DR_MV_MOD_ABS
+    ref_Ractive_57s = DR_MV_RA_DUPLICATE
+    null = DR_MV_APP_NONE
+    ReleaseBefore_Pick_58s = True
+    gripper_wait_Time_59s = 0.50
+    TCP_Setting_Flag_60s = True
+    App_Ret_Setting_Flag_61s = False
+    app_ret_Dist_62s = [0, 0, -100]
+    app_ret_Vel_63s = 100.00
+    app_ret_Acc_64s = 0.10
+    skill_6s = _skill.Skill_6s(wci_name_38s=wci_name_56s, App_Ret_Setting_Flag_39s=App_Ret_Setting_Flag_61s, ref_Pos_40s=ref_Pos_57s, ref_Vel_40s=ref_Vel_57s, ref_Acc_40s=ref_Acc_57s, ref_Time_40s=ref_Time_57s, ref_Radius_40s=ref_Radius_57s, ref_Mod_40s=ref_Mod_57s, ref_Ractive_40s=ref_Ractive_57s, ref_Frame_40s=ref_Frame_57s, ReleaseBefore_Pick_41s=ReleaseBefore_Pick_58s, gripper_wait_Time_42s=gripper_wait_Time_59s, TCP_Setting_Flag_43s=TCP_Setting_Flag_60s, app_ret_Dist_44s=app_ret_Dist_62s, app_ret_Vel_45s=app_ret_Vel_63s, app_ret_Acc_46s=app_ret_Acc_64s)
+    skill_6s.Sample_Pick_47s()
+    
+    # WaitNode
+    wait(1.00)
+    # MoveLNode
+    movel(posx(580.00, 220.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(270.00, 228.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(270.00, 228.00, 17.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # Place
+    # [Selected Workcell Item] DIO_Gripper_CUP
+    Grasp, _skill.Grasp = _skill.Grasp_7s, _skill.Grasp_7s
+    Release, _skill.Release = _skill.Release_7s, _skill.Release_7s
+    wciname_65s = "DIO_Gripper_CUP"
+    ref_Pos_66s = posx(270.02, 228.03, 17.03, 139.35, 179.79, 139.12)
+    ref_Vel_66s = None
+    ref_Acc_66s = None
+    ref_Time_66s = None
+    ref_Radius_66s = 0.00
+    ref_Frame_66s = 0
+    ref_Mod_66s = DR_MV_MOD_ABS
+    ref_Ractive_66s = DR_MV_RA_DUPLICATE
+    null = DR_MV_APP_NONE
+    gripper_wait_Time_67s = 0.50
+    TCP_Setting_Flag_68s = True
+    App_Ret_Setting_Flag_69s = False
+    app_ret_Dist_70s = [0, 0, -100]
+    app_ret_Vel_71s = 100.00
+    app_ret_Acc_72s = 0.10
+    skill_5s = _skill.Skill_5s(wciname_18s=wciname_65s, App_Ret_Setting_Flag_19s=App_Ret_Setting_Flag_69s, ref_Pos_20s=ref_Pos_66s, ref_Vel_20s=ref_Vel_66s, ref_Acc_20s=ref_Acc_66s, ref_Time_20s=ref_Time_66s, ref_Radius_20s=ref_Radius_66s, ref_Mod_20s=ref_Mod_66s, ref_Ractive_20s=ref_Ractive_66s, ref_Frame_20s=ref_Frame_66s, gripper_wait_Time_21s=gripper_wait_Time_67s, TCP_Setting_Flag_22s=TCP_Setting_Flag_68s, app_ret_Dist_23s=app_ret_Dist_70s, app_ret_Vel_24s=app_ret_Vel_71s, app_ret_Acc_25s=app_ret_Acc_72s)
+    skill_5s.Sample_Place_26s()
+    
+    # WaitNode
+    wait(0.50)
+    # Pick
+    # [Selected Workcell Item] DIO_Gripper_CUP
+    Grasp, _skill.Grasp = _skill.Grasp_7s, _skill.Grasp_7s
+    Release, _skill.Release = _skill.Release_7s, _skill.Release_7s
+    wci_name_73s = "DIO_Gripper_CUP"
+    ref_Pos_74s = posx(270.02, 228.02, 17.02, 139.75, 179.79, 139.53)
+    ref_Vel_74s = None
+    ref_Acc_74s = None
+    ref_Time_74s = None
+    ref_Radius_74s = 0.00
+    ref_Frame_74s = 0
+    ref_Mod_74s = DR_MV_MOD_ABS
+    ref_Ractive_74s = DR_MV_RA_DUPLICATE
+    null = DR_MV_APP_NONE
+    ReleaseBefore_Pick_75s = True
+    gripper_wait_Time_76s = 0.50
+    TCP_Setting_Flag_77s = True
+    App_Ret_Setting_Flag_78s = False
+    app_ret_Dist_79s = [0, 0, -100]
+    app_ret_Vel_80s = 100.00
+    app_ret_Acc_81s = 0.10
+    skill_6s = _skill.Skill_6s(wci_name_38s=wci_name_73s, App_Ret_Setting_Flag_39s=App_Ret_Setting_Flag_78s, ref_Pos_40s=ref_Pos_74s, ref_Vel_40s=ref_Vel_74s, ref_Acc_40s=ref_Acc_74s, ref_Time_40s=ref_Time_74s, ref_Radius_40s=ref_Radius_74s, ref_Mod_40s=ref_Mod_74s, ref_Ractive_40s=ref_Ractive_74s, ref_Frame_40s=ref_Frame_74s, ReleaseBefore_Pick_41s=ReleaseBefore_Pick_75s, gripper_wait_Time_42s=gripper_wait_Time_76s, TCP_Setting_Flag_43s=TCP_Setting_Flag_77s, app_ret_Dist_44s=app_ret_Dist_79s, app_ret_Vel_45s=app_ret_Vel_80s, app_ret_Acc_46s=app_ret_Acc_81s)
+    skill_6s.Sample_Pick_47s()
+    
+    # WaitNode
+    wait(1.00)
+    # MoveLNode
+    movel(posx(270.00, 228.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(270.00, -228.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(270.00, -228.00, 17.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # Place
+    # [Selected Workcell Item] DIO_Gripper_CUP
+    Grasp, _skill.Grasp = _skill.Grasp_7s, _skill.Grasp_7s
+    Release, _skill.Release = _skill.Release_7s, _skill.Release_7s
+    wciname_82s = "DIO_Gripper_CUP"
+    ref_Pos_83s = posx(270.00, -227.99, 17.01, 140.71, 179.79, 140.48)
+    ref_Vel_83s = None
+    ref_Acc_83s = None
+    ref_Time_83s = None
+    ref_Radius_83s = 0.00
+    ref_Frame_83s = 0
+    ref_Mod_83s = DR_MV_MOD_ABS
+    ref_Ractive_83s = DR_MV_RA_DUPLICATE
+    null = DR_MV_APP_NONE
+    gripper_wait_Time_84s = 0.50
+    TCP_Setting_Flag_85s = True
+    App_Ret_Setting_Flag_86s = False
+    app_ret_Dist_87s = [0, 0, -100]
+    app_ret_Vel_88s = 100.00
+    app_ret_Acc_89s = 0.10
+    skill_5s = _skill.Skill_5s(wciname_18s=wciname_82s, App_Ret_Setting_Flag_19s=App_Ret_Setting_Flag_86s, ref_Pos_20s=ref_Pos_83s, ref_Vel_20s=ref_Vel_83s, ref_Acc_20s=ref_Acc_83s, ref_Time_20s=ref_Time_83s, ref_Radius_20s=ref_Radius_83s, ref_Mod_20s=ref_Mod_83s, ref_Ractive_20s=ref_Ractive_83s, ref_Frame_20s=ref_Frame_83s, gripper_wait_Time_21s=gripper_wait_Time_84s, TCP_Setting_Flag_22s=TCP_Setting_Flag_85s, app_ret_Dist_23s=app_ret_Dist_87s, app_ret_Vel_24s=app_ret_Vel_88s, app_ret_Acc_25s=app_ret_Acc_89s)
+    skill_5s.Sample_Place_26s()
+    
+    # WaitNode
+    wait(0.50)
+    # Pick
+    # [Selected Workcell Item] DIO_Gripper_CUP
+    Grasp, _skill.Grasp = _skill.Grasp_7s, _skill.Grasp_7s
+    Release, _skill.Release = _skill.Release_7s, _skill.Release_7s
+    wci_name_90s = "DIO_Gripper_CUP"
+    ref_Pos_91s = posx(270.01, -228.01, 17.01, 140.74, 179.79, 140.52)
+    ref_Vel_91s = None
+    ref_Acc_91s = None
+    ref_Time_91s = None
+    ref_Radius_91s = 0.00
+    ref_Frame_91s = 0
+    ref_Mod_91s = DR_MV_MOD_ABS
+    ref_Ractive_91s = DR_MV_RA_DUPLICATE
+    null = DR_MV_APP_NONE
+    ReleaseBefore_Pick_92s = True
+    gripper_wait_Time_93s = 0.50
+    TCP_Setting_Flag_94s = True
+    App_Ret_Setting_Flag_95s = False
+    app_ret_Dist_96s = [0, 0, -100]
+    app_ret_Vel_97s = 100.00
+    app_ret_Acc_98s = 0.10
+    skill_6s = _skill.Skill_6s(wci_name_38s=wci_name_90s, App_Ret_Setting_Flag_39s=App_Ret_Setting_Flag_95s, ref_Pos_40s=ref_Pos_91s, ref_Vel_40s=ref_Vel_91s, ref_Acc_40s=ref_Acc_91s, ref_Time_40s=ref_Time_91s, ref_Radius_40s=ref_Radius_91s, ref_Mod_40s=ref_Mod_91s, ref_Ractive_40s=ref_Ractive_91s, ref_Frame_40s=ref_Frame_91s, ReleaseBefore_Pick_41s=ReleaseBefore_Pick_92s, gripper_wait_Time_42s=gripper_wait_Time_93s, TCP_Setting_Flag_43s=TCP_Setting_Flag_94s, app_ret_Dist_44s=app_ret_Dist_96s, app_ret_Vel_45s=app_ret_Vel_97s, app_ret_Acc_46s=app_ret_Acc_98s)
+    skill_6s.Sample_Pick_47s()
+    
+    # WaitNode
+    wait(1.00)
+    # MoveLNode
+    movel(posx(270.00, -228.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveJNode
+    movej(System_home01, radius=0.00, ra=DR_MV_RA_DUPLICATE)
+    gLoop170157249 = gLoop170157249 + 1
