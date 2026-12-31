@@ -1,0 +1,184 @@
+## Title : m0609_lab3_1
+## Time : 2026-12-31 18:04:52
+
+_skill = sub_program_run("_skill")
+set_singular_handling(DR_AVOID)
+set_velj(60.0)
+set_accj(100.0)
+set_velx(250.0, 80.625, DR_OFF)
+set_accx(1000.0, 322.5)
+gLoop180452617 = 0
+while gLoop180452617 < 1:
+    # MoveJNode
+    movej(System_home01, radius=0.00, ra=DR_MV_RA_DUPLICATE)
+    # MoveLNode
+    movel(posx(280.00, 220.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(280.00, 220.00, 50.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # WaitNode
+    wait(0.50)
+    # Set_Digital_IO_v2
+    DIO_type_2s = "Controller"
+    wait_Time_3s = 0.50
+    Timeout_4s = 10.00
+    Single_Action_type_5s = False
+    out_Num_6s = 1
+    out_Val_7s = 1
+    Double_Action_type_8s = True
+    out_Num_1_9s = 1
+    out_Num_2_10s = 2
+    out_Val_1_11s = 0
+    out_Val_2_12s = 1
+    check_Input_13s = False
+    in_Num_14s = 1
+    target_Val_15s = 1
+    skill_1s = _skill.Skill_1s(DIO_type_18s=DIO_type_2s, wait_Time_19s=wait_Time_3s, Timeout_20s=Timeout_4s, Single_Action_type_21s=Single_Action_type_5s, Double_Action_type_22s=Double_Action_type_8s, check_Input_23s=check_Input_13s, out_Num_24s=out_Num_6s, out_Val_25s=out_Val_7s, out_Num_1_26s=out_Num_1_9s, out_Num_2_27s=out_Num_2_10s, out_Val_1_28s=out_Val_1_11s, out_Val_2_29s=out_Val_2_12s, in_Num_30s=in_Num_14s, target_Val_31s=target_Val_15s)
+    skill_1s.Set_Digital_IO_32s()
+    
+    # WaitNode
+    wait(1.00)
+    # MoveLNode
+    movel(posx(280.00, 220.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(700.00, 0.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(700.00, 0.00, 50.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # WaitNode
+    wait(0.50)
+    # Set_Digital_IO_v2
+    DIO_type_33s = "Controller"
+    wait_Time_34s = 0.50
+    Timeout_35s = 10.00
+    Single_Action_type_36s = False
+    out_Num_37s = 1
+    out_Val_38s = 1
+    Double_Action_type_39s = True
+    out_Num_1_40s = 1
+    out_Num_2_41s = 2
+    out_Val_1_42s = 0
+    out_Val_2_43s = 0
+    check_Input_44s = False
+    in_Num_45s = 1
+    target_Val_46s = 1
+    skill_1s = _skill.Skill_1s(DIO_type_18s=DIO_type_33s, wait_Time_19s=wait_Time_34s, Timeout_20s=Timeout_35s, Single_Action_type_21s=Single_Action_type_36s, Double_Action_type_22s=Double_Action_type_39s, check_Input_23s=check_Input_44s, out_Num_24s=out_Num_37s, out_Val_25s=out_Val_38s, out_Num_1_26s=out_Num_1_40s, out_Num_2_27s=out_Num_2_41s, out_Val_1_28s=out_Val_1_42s, out_Val_2_29s=out_Val_2_43s, in_Num_30s=in_Num_45s, target_Val_31s=target_Val_46s)
+    skill_1s.Set_Digital_IO_32s()
+    
+    # WaitNode
+    wait(1.00)
+    # MoveLNode
+    movel(posx(700.00, 0.00, 95.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(580.00, -220.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(580.00, -220.00, 18.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # WaitNode
+    wait(0.50)
+    # Set_Digital_IO_v2
+    DIO_type_47s = "Controller"
+    wait_Time_48s = 0.50
+    Timeout_49s = 10.00
+    Single_Action_type_50s = False
+    out_Num_51s = 1
+    out_Val_52s = 1
+    Double_Action_type_53s = True
+    out_Num_1_54s = 1
+    out_Num_2_55s = 2
+    out_Val_1_56s = 1
+    out_Val_2_57s = 0
+    check_Input_58s = False
+    in_Num_59s = 1
+    target_Val_60s = 1
+    skill_1s = _skill.Skill_1s(DIO_type_18s=DIO_type_47s, wait_Time_19s=wait_Time_48s, Timeout_20s=Timeout_49s, Single_Action_type_21s=Single_Action_type_50s, Double_Action_type_22s=Double_Action_type_53s, check_Input_23s=check_Input_58s, out_Num_24s=out_Num_51s, out_Val_25s=out_Val_52s, out_Num_1_26s=out_Num_1_54s, out_Num_2_27s=out_Num_2_55s, out_Val_1_28s=out_Val_1_56s, out_Val_2_29s=out_Val_2_57s, in_Num_30s=in_Num_59s, target_Val_31s=target_Val_60s)
+    skill_1s.Set_Digital_IO_32s()
+    
+    # WaitNode
+    wait(1.00)
+    # MoveLNode
+    movel(posx(700.00, 0.00, 100.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(700.00, 0.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # WaitNode
+    wait(0.50)
+    # Set_Digital_IO_v2
+    DIO_type_61s = "Controller"
+    wait_Time_62s = 0.50
+    Timeout_63s = 10.00
+    Single_Action_type_64s = False
+    out_Num_65s = 1
+    out_Val_66s = 1
+    Double_Action_type_67s = True
+    out_Num_1_68s = 1
+    out_Num_2_69s = 2
+    out_Val_1_70s = 0
+    out_Val_2_71s = 0
+    check_Input_72s = False
+    in_Num_73s = 1
+    target_Val_74s = 1
+    skill_1s = _skill.Skill_1s(DIO_type_18s=DIO_type_61s, wait_Time_19s=wait_Time_62s, Timeout_20s=Timeout_63s, Single_Action_type_21s=Single_Action_type_64s, Double_Action_type_22s=Double_Action_type_67s, check_Input_23s=check_Input_72s, out_Num_24s=out_Num_65s, out_Val_25s=out_Val_66s, out_Num_1_26s=out_Num_1_68s, out_Num_2_27s=out_Num_2_69s, out_Val_1_28s=out_Val_1_70s, out_Val_2_29s=out_Val_2_71s, in_Num_30s=in_Num_73s, target_Val_31s=target_Val_74s)
+    skill_1s.Set_Digital_IO_32s()
+    
+    # WaitNode
+    wait(1.00)
+    # MoveLNode
+    movel(posx(700.00, 0.00, 100.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(280.00, -220.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(280.00, -220.00, 20.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # WaitNode
+    wait(0.50)
+    # Set_Digital_IO_v2
+    DIO_type_75s = "Controller"
+    wait_Time_76s = 0.50
+    Timeout_77s = 10.00
+    Single_Action_type_78s = False
+    out_Num_79s = 1
+    out_Val_80s = 1
+    Double_Action_type_81s = True
+    out_Num_1_82s = 1
+    out_Num_2_83s = 2
+    out_Val_1_84s = 1
+    out_Val_2_85s = 1
+    check_Input_86s = False
+    in_Num_87s = 1
+    target_Val_88s = 1
+    skill_1s = _skill.Skill_1s(DIO_type_18s=DIO_type_75s, wait_Time_19s=wait_Time_76s, Timeout_20s=Timeout_77s, Single_Action_type_21s=Single_Action_type_78s, Double_Action_type_22s=Double_Action_type_81s, check_Input_23s=check_Input_86s, out_Num_24s=out_Num_79s, out_Val_25s=out_Val_80s, out_Num_1_26s=out_Num_1_82s, out_Num_2_27s=out_Num_2_83s, out_Val_1_28s=out_Val_1_84s, out_Val_2_29s=out_Val_2_85s, in_Num_30s=in_Num_87s, target_Val_31s=target_Val_88s)
+    skill_1s.Set_Digital_IO_32s()
+    
+    # WaitNode
+    wait(2.50)
+    # MoveLNode
+    movel(posx(280.00, -220.00, 80.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(400.00, 0.00, 150.00, 140.73, 179.79, 140.51), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(400.00, 0.00, 150.00, 140.73, 179.79, 45.00), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(700.00, -7.94, 504.19, 178.96, -88.85, 82.50), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveLNode
+    movel(posx(700.00, -12.39, 150.00, 179.00, -89.01, 82.76), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # Set_Digital_IO_v2
+    DIO_type_89s = "Controller"
+    wait_Time_90s = 0.50
+    Timeout_91s = 10.00
+    Single_Action_type_92s = False
+    out_Num_93s = 1
+    out_Val_94s = 1
+    Double_Action_type_95s = True
+    out_Num_1_96s = 1
+    out_Num_2_97s = 2
+    out_Val_1_98s = 0
+    out_Val_2_99s = 0
+    check_Input_100s = False
+    in_Num_101s = 1
+    target_Val_102s = 1
+    skill_1s = _skill.Skill_1s(DIO_type_18s=DIO_type_89s, wait_Time_19s=wait_Time_90s, Timeout_20s=Timeout_91s, Single_Action_type_21s=Single_Action_type_92s, Double_Action_type_22s=Double_Action_type_95s, check_Input_23s=check_Input_100s, out_Num_24s=out_Num_93s, out_Val_25s=out_Val_94s, out_Num_1_26s=out_Num_1_96s, out_Num_2_27s=out_Num_2_97s, out_Val_1_28s=out_Val_1_98s, out_Val_2_29s=out_Val_2_99s, in_Num_30s=in_Num_101s, target_Val_31s=target_Val_102s)
+    skill_1s.Set_Digital_IO_32s()
+    
+    # WaitNode
+    wait(1.00)
+    # MoveLNode
+    movel(posx(700.00, -7.94, 150.00, 178.96, -88.85, 82.50), radius=0.00, ref=0, mod=DR_MV_MOD_ABS, ra=DR_MV_RA_DUPLICATE, app_type=DR_MV_APP_NONE)
+    # MoveJNode
+    movej(System_home01, radius=0.00, ra=DR_MV_RA_DUPLICATE)
+    gLoop180452617 = gLoop180452617 + 1
